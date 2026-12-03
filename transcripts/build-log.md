@@ -87,7 +87,7 @@ record for the transcript gate.
   ~220 px/s instead of the mixed progressValue; finish times assigned
   from one sorted order.
 
-## 09:15–09:30 — Real play-test with a driving bot (rev 4)
+## 09:05–09:10 — Real play-test with a driving bot (rev 4)
 - Wrote /tmp/cdp-drive.mjs: starts the race, drives with a simple
   steering bot (aim at the track heading ahead, brake for big turns),
   samples the player state every 200 ms for 75 s.
@@ -116,7 +116,7 @@ record for the transcript gate.
   (P1, FINAL LAP, "OFF TRACK — SLOWING DOWN", pack fighting) confirmed
   the HUD and warnings read well in a real race, not just staged shots.
 
-## 09:30–09:45 — Final screenshots, main.ts, repo (rev 6)
+## 09:10–09:14 — Final screenshots, main.ts, repo (rev 6)
 - Re-took all 4 screenshots with the final code (zero JS errors):
   01-cover-final-lap.jpg (P2, FINAL LAP, nitro 219 km/h, leader at
   the gantry), 02-track-overview.jpg (whole circuit + lake + sea),
@@ -126,7 +126,32 @@ record for the transcript gate.
   flow), serve.ts (starter copy), README.md, and an MIT LICENSE
   (copyright bigwin-sol). No API key or claim code anywhere.
 - git init in work/racing-game with tidy commits (repo created after
-  the competition opened, as the check requires).
-- Ran the official kit check until it passed (see below).
+  the competition opened, as the check requires). The kit/ directory
+  (build tool, 17 MB tarball) was first committed by accident with
+  `git add -A` and then removed from the index in a follow-up commit;
+  the repo now holds only the entry: 19 files, 3 commits.
+- main.ts run twice into two output dirs: byte-identical
+  (deterministic, as the gate requires).
+
+## 09:11–09:14 — Official kit check (rev 6, first run)
+- `node kit/cli/makefun.mjs check --kit kit --repo . --transcripts
+  transcripts/build-log.md` — 4 passed, 1 failed, 3 skipped:
+  - pass: competition_open (now inside the window), snapshot (19
+    files, 384,385 bytes), license_osi (MIT), entrypoint (main.ts →
+    node22).
+  - skip: prerequisites, strategy_note, committed_secret.
+  - FAIL: transcripts_present — this build-log.md is a plain Markdown
+    log, not a session transcript in any accepted format. The check
+    wants the real agent sessions, bundled with `makefun bundle`.
+  - "at submission" checks (repo_public, repo_owner,
+    repo_created_after_open, commit_in_repo, duplicate_snapshot) can
+    only pass once the repo is public on GitHub and pushed — that is
+    the parent's step, via the browser, not this build's.
+- Muse app sessions ARE a format bundle reads (--muse-app-dir,
+  ~/agents). The bundle flow says a subagent does not bundle or
+  submit: it ends its reply with its own agent_id and the note that
+  the usage rows still need attaching; the top-level agent runs the
+  muse.db usage SELECT, then bundles and submits. A bundle --dry-run
+  was started to list the session files and agent_ids for the parent.
 
 ## (log continues below as the build proceeds)

@@ -151,7 +151,20 @@ record for the transcript gate.
   ~/agents). The bundle flow says a subagent does not bundle or
   submit: it ends its reply with its own agent_id and the note that
   the usage rows still need attaching; the top-level agent runs the
-  muse.db usage SELECT, then bundles and submits. A bundle --dry-run
-  was started to list the session files and agent_ids for the parent.
+  muse.db usage SELECT, then bundles and submits.
+- Bundle --dry-run (09:20 WIB) found exactly 2 Muse app sessions:
+  sessions/muse-app/7c94d7e2-bd0a-4ceb-8d0b-53f5a60a4953.jsonl (this
+  build session, 91 turns, 334 lines kept) and
+  sessions/muse-app/ab8752f0-cc04-465e-8ce8-d288d28e7332.jsonl (the
+  parent session, 11 turns, 35 lines kept — the turn that started
+  the subagent). Prompt recorded: "Ya, garap game balapannya".
+  Redaction preview: 18 emails, 175 home paths, 169 usernames,
+  2 credentials would be removed. Still missing for a real bundle:
+  MCP servers (none were used: --mcp none), agent facts
+  (--provider meta, --model muse-spark-1.3, --effort default, plus
+  --harness and --harness-version), and the muse.db usage rows for
+  both agent ids (0 attached in the dry run; a subagent's rows are
+  written only once its run completes). Parent's next steps: run the
+  usage SELECT, then bundle, then re-run check with the bundle.
 
 ## (log continues below as the build proceeds)

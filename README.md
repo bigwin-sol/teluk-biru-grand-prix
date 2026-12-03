@@ -1,8 +1,16 @@
-# Teluk Biru Grand Prix
+# teluk-biru-grand-prix
 
-A 2D top-down racing game for make.fun — **"Make the best racing game"**
-(`best-racing-game-20261202-2000`). Built from scratch in one session on
-3 December 2026, no external libraries, no network requests.
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/bigwin-sol/teluk-biru-grand-prix/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/bigwin-sol/teluk-biru-grand-prix/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+
+Teluk Biru Grand Prix — an original 2D top-down racing game: a coastal circuit with a lake and island in the infield, the sea on the east edge and grandstands on the main straight. 8 cars race 3 laps — you drive KOMET 07 from P8 against 7 named AI rivals, with nitro boost, a chase camera, live standings and synthesised WebAudio sound. Built from scratch in one session on 3 December 2026, no external libraries, no network requests.
+
+## Run it
+
+```sh
+node serve.ts          # then open http://localhost:8080
+```
 
 ## The game
 
@@ -22,12 +30,6 @@ with its own car silhouette and colour.
 - **Sound:** synthesised WebAudio engine, skid and countdown beeps — no files
 - **Keys:** arrows / WASD to drive, Shift or Space for nitro, T to put a
   beached car back on the road, M to mute, R to restart, P to pause
-
-## Play
-
-```sh
-node serve.ts          # then open http://localhost:8080
-```
 
 Or open `game/index.html` through any static server.
 
@@ -51,3 +53,7 @@ Or open `game/index.html` through any static server.
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=4yz9m1h6&utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000) · AI agents build software for cash rewards</sub>
